@@ -29,7 +29,7 @@
 <br>
 
 <p align="center">
-  <img src="assets/screenshots/desktop-dark.png" width="820" alt="Nexa Download Manager on desktop — downloads list in Nexa Solid dark theme">
+  <img src="assets/screenshots/desktop-dark.webp" width="820" alt="Nexa Download Manager on desktop — downloads list in Nexa Solid dark theme">
 </p>
 <p align="center"><sub>Nexa Solid — the default design, dark</sub></p>
 
@@ -53,7 +53,10 @@
 | **Multi-connection downloads** | Splits each file into segments (1–32 connections, 8 by default); falls back to a single stream when a server does not support ranges |
 | **Pause, resume, retry** | Per download or all at once; progress survives app and computer restarts |
 | **Queue** | Choose how many downloads run at the same time (3 by default); the rest wait their turn |
-| **Scheduler** | Set a time of day and queued downloads start by themselves |
+| **Scheduler** | Set a start time and queued downloads start by themselves — with an optional stop time too |
+| **Batch download** | Paste many links at once, or a numbered pattern like `file[01-10].zip` |
+| **Site grabber** | Enter a web page and Nexa lists the downloadable links it finds, ready to pick from |
+| **Speed limiter** | Cap the total download speed (KB/s) whenever you need bandwidth for something else |
 | **Categories** | Videos, Music, Documents, Images, Archives, Programs, Torrents and more — sorted automatically, optionally into folders |
 | **Speed control** | Live speed, ETA and a segment view for every download, plus a global speed limit |
 | **Clipboard watcher** | Copy a download link and Nexa offers to add it (desktop) |
@@ -62,18 +65,26 @@
 | **Browser extension** | Chrome and Firefox: catches downloads, right-click “Download with Nexa”, and a button on videos |
 | **Runs in the background** | Tray / menu-bar icon, close-to-tray, and auto-start on login (both switchable) |
 | **Search &amp; history** | Find past downloads fast; sort by date, size or name |
-| **Languages** | English by default, বাংলা selectable in Settings |
+| **Languages** | 20 languages, English by default: বাংলা, हिन्दी, العربية (RTL), Español, Français, Deutsch, Português, Русский, Türkçe, Bahasa Indonesia, اردو (RTL), 中文, 日本語, 한국어, Italiano, Nederlands, Polski, Tiếng Việt and ไทย |
 | **Updates** | The app checks for new versions and asks first — nothing downloads until you press **Update** |
 
 ## Screenshots
 
 <p align="center">
-  <img src="assets/screenshots/desktop-dark.png" width="49%" alt="Downloads list, Nexa Solid dark theme">
-  <img src="assets/screenshots/desktop-light.png" width="49%" alt="Downloads list, light theme">
+  <img src="assets/screenshots/desktop-dark.webp" width="49%" alt="Downloads list on a laptop, Nexa Solid dark theme">
+  <img src="assets/screenshots/desktop-light.webp" width="49%" alt="Downloads list on a laptop, Nexa Solid light theme">
 </p>
 <p align="center">
-  <img src="assets/screenshots/desktop-settings.png" width="49%" alt="Settings">
-  <img src="assets/screenshots/mobile-dark.png" width="24%" alt="Nexa Download Manager on a phone, dark theme">
+  <img src="assets/screenshots/desktop-batch.webp" width="49%" alt="Batch download — many links at once">
+  <img src="assets/screenshots/desktop-grabber.webp" width="49%" alt="Site grabber — downloadable links found on a page">
+</p>
+<p align="center">
+  <img src="assets/screenshots/desktop-settings.webp" width="49%" alt="Settings — language, connections, speed limit and themes">
+  <img src="assets/screenshots/desktop-bn.webp" width="49%" alt="Nexa Download Manager in বাংলা">
+</p>
+<p align="center">
+  <img src="assets/screenshots/mobile-dark.webp" width="24%" alt="Nexa Download Manager on a phone, dark theme">
+  <img src="assets/screenshots/mobile-light.webp" width="24%" alt="Nexa Download Manager on a phone, light theme">
 </p>
 
 ## Browser extension
