@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/mdrakibhossainkst/nexa-download-manager/releases/latest"><img src="https://img.shields.io/github/v/release/mdrakibhossainkst/nexa-download-manager?style=flat-square&label=Latest&color=2563EB&labelColor=0B1220" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Version-1.1.1-2563EB?style=flat-square&labelColor=0B1220" alt="Version 1.1.1">
+  <img src="https://img.shields.io/badge/Version-2.0.0-2563EB?style=flat-square&labelColor=0B1220" alt="Version 2.0.0">
   <img src="https://img.shields.io/badge/Platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Android%20%C2%B7%20iPhone-2563EB?style=flat-square&labelColor=0B1220" alt="Windows, macOS, Linux, Android and iPhone">
   <img src="https://img.shields.io/badge/Ads-None-2563EB?style=flat-square&labelColor=0B1220" alt="No ads">
   <a href="https://nexadownloadmanager.pages.dev/"><img src="https://img.shields.io/badge/Website-nexadownloadmanager.pages.dev-2563EB?style=flat-square&labelColor=0B1220" alt="Website"></a>
@@ -29,9 +29,9 @@
 <br>
 
 <p align="center">
-  <img src="assets/screenshots/desktop-dark.webp" width="820" alt="Nexa Download Manager on desktop — downloads list in Nexa Solid dark theme">
+  <img src="assets/screenshots/desktop-dark.webp" width="820" alt="Nexa Download Manager on desktop — downloads list, dark theme">
 </p>
-<p align="center"><sub>Nexa Solid — the default design, dark</sub></p>
+<p align="center"><sub>The new 2.0.0 window — dark theme (Light follows your system too)</sub></p>
 
 <br>
 
@@ -46,7 +46,7 @@
   </tr>
 </table>
 
-## What's new in 1.1.1
+## What's new in 2.0.0
 
 - The download table now fits the window — every column (Source, File Name, Q, Size, Status, Time left, Transfer rate, Last Try, Added, Description) is visible at once, with no sideways scrolling
 - Toolbar and menu fit smaller windows and phone screens — nothing is cut off at the edge any more
@@ -79,16 +79,20 @@
 ## Screenshots
 
 <p align="center">
-  <img src="assets/screenshots/desktop-dark.webp" width="49%" alt="Downloads list on a laptop, Nexa Solid dark theme">
-  <img src="assets/screenshots/desktop-light.webp" width="49%" alt="Downloads list on a laptop, Nexa Solid light theme">
+  <img src="assets/screenshots/desktop-dark.webp" width="49%" alt="Downloads list on a laptop, dark theme">
+  <img src="assets/screenshots/desktop-light.webp" width="49%" alt="Downloads list on a laptop, light theme">
 </p>
 <p align="center">
   <img src="assets/screenshots/desktop-progress.webp" width="49%" alt="Download progress popup — connections, speed and time left">
   <img src="assets/screenshots/desktop-complete.webp" width="49%" alt="Download complete popup — Open, Open with and Open folder">
 </p>
 <p align="center">
-  <img src="assets/screenshots/desktop-settings.webp" width="49%" alt="Settings — Appearance and the 8 themes, System by default">
+  <img src="assets/screenshots/desktop-settings.webp" width="49%" alt="Options window — twelve pages of settings">
   <img src="assets/screenshots/desktop-extension.webp" width="49%" alt="Browser extension prompt — add it to Chrome or Firefox">
+</p>
+<p align="center">
+  <img src="assets/screenshots/desktop-scheduler.webp" width="49%" alt="Scheduler — queues with start and stop times">
+  <img src="assets/screenshots/desktop-torrent.webp" width="49%" alt="Add Torrent — file list before downloading">
 </p>
 <p align="center">
   <img src="assets/screenshots/mobile-dark.webp" width="24%" alt="Nexa Download Manager on a phone, dark theme">
@@ -117,17 +121,17 @@ Download from the **[website](https://nexadownloadmanager.pages.dev/)** (it pick
 
 | Platform | File | Requirements |
 | --- | --- | --- |
-| Windows (installer) | `Nexa-Download-Manager-1.1.1-windows-x64-setup.exe` | Windows 10 or 11, 64-bit |
-| Windows (MSI) | `Nexa-Download-Manager-1.1.1-windows-x64.msi` | Windows 10 or 11, 64-bit |
-| Mac (Apple Silicon — M1 and newer) | `Nexa-Download-Manager-1.1.1-mac-arm64.dmg` | macOS 11 or newer |
-| Mac (Intel) | `Nexa-Download-Manager-1.1.1-mac-intel.dmg` | macOS 11 or newer |
-| Linux (AppImage) | `Nexa-Download-Manager-1.1.1-linux-x86_64.AppImage` | 64-bit desktop Linux |
-| Linux (Debian / Ubuntu) | `Nexa-Download-Manager-1.1.1-linux-amd64.deb` | Debian, Ubuntu and derivatives |
-| Linux (Fedora / openSUSE) | `Nexa-Download-Manager-1.1.1-linux-x86_64.rpm` | Fedora, RHEL, openSUSE |
-| Android | `Nexa-Download-Manager-1.1.1-android.apk` | Android 8.0 or newer |
-| iPhone / iPad | `Nexa-Download-Manager-1.1.1-iOS.ipa` | iOS 15 or newer (see below) |
-| Chrome extension | `Nexa-Download-Manager-1.1.1-extension-chrome.zip` | Chrome / Chromium browsers |
-| Firefox extension | `Nexa-Download-Manager-1.1.1-extension-firefox.zip` | Firefox |
+| Windows (installer) | `Nexa-Download-Manager-2.0.0-windows-x64-setup.exe` | Windows 10 or 11, 64-bit |
+| Windows (MSI) | `Nexa-Download-Manager-2.0.0-windows-x64.msi` | Windows 10 or 11, 64-bit |
+| Mac (Apple Silicon — M1 and newer) | `Nexa-Download-Manager-2.0.0-mac-arm64.dmg` | macOS 11 or newer |
+| Mac (Intel) | `Nexa-Download-Manager-2.0.0-mac-intel.dmg` | macOS 11 or newer |
+| Linux (AppImage) | `Nexa-Download-Manager-2.0.0-linux-x86_64.AppImage` | 64-bit desktop Linux |
+| Linux (Debian / Ubuntu) | `Nexa-Download-Manager-2.0.0-linux-amd64.deb` | Debian, Ubuntu and derivatives |
+| Linux (Fedora / openSUSE) | `Nexa-Download-Manager-2.0.0-linux-x86_64.rpm` | Fedora, RHEL, openSUSE |
+| Android | `Nexa-Download-Manager-2.0.0-android.apk` | Android 8.0 or newer |
+| iPhone / iPad | `Nexa-Download-Manager-2.0.0-iOS.ipa` | iOS 15 or newer (see below) |
+| Chrome extension | `Nexa-Download-Manager-2.0.0-extension-chrome.zip` | Chrome / Chromium browsers |
+| Firefox extension | `Nexa-Download-Manager-2.0.0-extension-firefox.zip` | Firefox |
 
 <details>
 <summary><b>Windows says “Windows protected your PC”</b></summary>
@@ -157,19 +161,12 @@ Allow your browser or file manager to **install unknown apps** when asked, then 
 <details>
 <summary><b>iPhone / iPad (iOS 15+)</b></summary>
 
-The IPA is unsigned, so you sign it with your own free Apple ID — no paid developer account needed. Use **SideStore** (recommended; it re-signs the app automatically), **Sideloadly**, or **TrollStore** on supported iOS versions. Download `Nexa-Download-Manager-1.1.1-iOS.ipa` from the release and install it with the tool you chose.
+The IPA is unsigned, so you sign it with your own free Apple ID — no paid developer account needed. Use **SideStore** (recommended; it re-signs the app automatically), **Sideloadly**, or **TrollStore** on supported iOS versions. Download `Nexa-Download-Manager-2.0.0-iOS.ipa` from the release and install it with the tool you chose.
 </details>
 
 ## Themes
 
-The default design is **Nexa Solid** — clean solid colours, no gradients anywhere, in dark and light. Three more solid themes are built in; pick any of them in **Settings**, or use the quick toggle:
-
-| Theme | Look |
-| --- | --- |
-| **Nexa Solid** (default) | Deep navy with solid blue — dark and light |
-| **Ocean** | Dark navy with teal |
-| **Royal** | Violet accent |
-| **Sunset** | Warm orange accent |
+There are only two themes: **Light** and **Dark**. By default Nexa follows your system — if your computer is in Light mode the app is Light, and if it is in Dark mode the app is Dark, changing along with it. You can also fix **Light** or **Dark** in **Settings** or the **View** menu.
 
 ## FAQ
 
