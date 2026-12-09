@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/mdrakibhossainkst/nexa-download-manager/releases/latest"><img src="https://img.shields.io/github/v/release/mdrakibhossainkst/nexa-download-manager?style=flat-square&label=Latest&color=2563EB&labelColor=0B1220" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Version-1.0.0-2563EB?style=flat-square&labelColor=0B1220" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/Version-1.0.1-2563EB?style=flat-square&labelColor=0B1220" alt="Version 1.0.1">
   <img src="https://img.shields.io/badge/Platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Android%20%C2%B7%20iPhone-2563EB?style=flat-square&labelColor=0B1220" alt="Windows, macOS, Linux, Android and iPhone">
   <img src="https://img.shields.io/badge/Ads-None-2563EB?style=flat-square&labelColor=0B1220" alt="No ads">
   <a href="https://nexadownloadmanager.pages.dev/"><img src="https://img.shields.io/badge/Website-nexadownloadmanager.pages.dev-2563EB?style=flat-square&labelColor=0B1220" alt="Website"></a>
@@ -45,6 +45,13 @@
     <td width="25%" valign="top"><b>Free, no ads</b><br><sub>Every feature, for everyone. No paywall, no account.</sub></td>
   </tr>
 </table>
+
+## What's new in 1.0.1
+
+- Fixed the app closing immediately on launch (all platforms, including both Apple Silicon and Intel Macs)
+- Fixed the macOS "app is damaged" message — first open only needs **Open Anyway**, like other Nexa apps
+- New Mac DMG design matching other Nexa apps, with drag-to-Applications and Open Anyway instructions
+- Fixed a browser extension error in Chrome and Firefox
 
 ## Features
 
@@ -109,17 +116,17 @@ Download from the **[website](https://nexadownloadmanager.pages.dev/)** (it pick
 
 | Platform | File | Requirements |
 | --- | --- | --- |
-| Windows (installer) | `Nexa-Download-Manager-1.0.0-windows-x64-setup.exe` | Windows 10 or 11, 64-bit |
-| Windows (MSI) | `Nexa-Download-Manager-1.0.0-windows-x64.msi` | Windows 10 or 11, 64-bit |
-| Mac (Apple Silicon — M1 and newer) | `Nexa-Download-Manager-1.0.0-mac-arm64.dmg` | macOS 11 or newer |
-| Mac (Intel) | `Nexa-Download-Manager-1.0.0-mac-intel.dmg` | macOS 11 or newer |
-| Linux (AppImage) | `Nexa-Download-Manager-1.0.0-linux-x86_64.AppImage` | 64-bit desktop Linux |
-| Linux (Debian / Ubuntu) | `Nexa-Download-Manager-1.0.0-linux-amd64.deb` | Debian, Ubuntu and derivatives |
-| Linux (Fedora / openSUSE) | `Nexa-Download-Manager-1.0.0-linux-x86_64.rpm` | Fedora, RHEL, openSUSE |
-| Android | `Nexa-Download-Manager-1.0.0-android.apk` | Android 8.0 or newer |
-| iPhone / iPad | `Nexa-Download-Manager-1.0.0-iOS.ipa` | iOS 15 or newer (see below) |
-| Chrome extension | `Nexa-Download-Manager-1.0.0-extension-chrome.zip` | Chrome / Chromium browsers |
-| Firefox extension | `Nexa-Download-Manager-1.0.0-extension-firefox.zip` | Firefox |
+| Windows (installer) | `Nexa-Download-Manager-1.0.1-windows-x64-setup.exe` | Windows 10 or 11, 64-bit |
+| Windows (MSI) | `Nexa-Download-Manager-1.0.1-windows-x64.msi` | Windows 10 or 11, 64-bit |
+| Mac (Apple Silicon — M1 and newer) | `Nexa-Download-Manager-1.0.1-mac-arm64.dmg` | macOS 11 or newer |
+| Mac (Intel) | `Nexa-Download-Manager-1.0.1-mac-intel.dmg` | macOS 11 or newer |
+| Linux (AppImage) | `Nexa-Download-Manager-1.0.1-linux-x86_64.AppImage` | 64-bit desktop Linux |
+| Linux (Debian / Ubuntu) | `Nexa-Download-Manager-1.0.1-linux-amd64.deb` | Debian, Ubuntu and derivatives |
+| Linux (Fedora / openSUSE) | `Nexa-Download-Manager-1.0.1-linux-x86_64.rpm` | Fedora, RHEL, openSUSE |
+| Android | `Nexa-Download-Manager-1.0.1-android.apk` | Android 8.0 or newer |
+| iPhone / iPad | `Nexa-Download-Manager-1.0.1-iOS.ipa` | iOS 15 or newer (see below) |
+| Chrome extension | `Nexa-Download-Manager-1.0.1-extension-chrome.zip` | Chrome / Chromium browsers |
+| Firefox extension | `Nexa-Download-Manager-1.0.1-extension-firefox.zip` | Firefox |
 
 <details>
 <summary><b>Windows says “Windows protected your PC”</b></summary>
@@ -149,7 +156,7 @@ Allow your browser or file manager to **install unknown apps** when asked, then 
 <details>
 <summary><b>iPhone / iPad (iOS 15+)</b></summary>
 
-The IPA is unsigned, so you sign it with your own free Apple ID — no paid developer account needed. Use **SideStore** (recommended; it re-signs the app automatically), **Sideloadly**, or **TrollStore** on supported iOS versions. Download `Nexa-Download-Manager-1.0.0-iOS.ipa` from the release and install it with the tool you chose.
+The IPA is unsigned, so you sign it with your own free Apple ID — no paid developer account needed. Use **SideStore** (recommended; it re-signs the app automatically), **Sideloadly**, or **TrollStore** on supported iOS versions. Download `Nexa-Download-Manager-1.0.1-iOS.ipa` from the release and install it with the tool you chose.
 </details>
 
 ## Themes
