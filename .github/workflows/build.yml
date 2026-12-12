@@ -266,11 +266,16 @@ jobs:
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           set -uo pipefail
-          sudo apt-get install -y xvfb xdotool imagemagick >/dev/null 2>&1 || sudo apt-get install -y xvfb xdotool
+          sudo apt-get install -y xvfb xdotool imagemagick openbox >/dev/null 2>&1 || sudo apt-get install -y xvfb xdotool openbox
           BIN=app/src-tauri/target/${{ matrix.target }}/release/nexa-download-manager
           export HOME="$RUNNER_TEMP/nexa-home"; mkdir -p "$HOME"
           Xvfb :99 -screen 0 1280x800x24 & XVFB=$!
           export DISPLAY=:99
+          sleep 2
+          # A real window manager, like a real Linux desktop: without one,
+          # xdotool destroys the X window directly and no close request
+          # ever reaches the app (not how taskbar Close behaves).
+          openbox > "$RUNNER_TEMP/openbox.log" 2>&1 &
           sleep 2
           "$BIN" > "$RUNNER_TEMP/app.log" 2>&1 & APP=$!
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:17321/ping && break; sleep 1; done
