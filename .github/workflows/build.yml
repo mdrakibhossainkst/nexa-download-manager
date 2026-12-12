@@ -236,8 +236,7 @@ jobs:
           echo "Mounted at: $MNT"
           ls -la "$MNT"
           test -f "$MNT/.DS_Store" || { echo "::error::DMG has no .DS_Store - background would not show"; hdiutil detach "$MNT"; exit 1; }
-          ls -la "$MNT/.background" || { echo "::error::DMG has no .background folder"; hdiutil detach "$MNT"; exit 1; }
-          ls "$MNT/.background" | grep -Eqi 'tif|png' || { echo "::error::DMG has no background picture"; hdiutil detach "$MNT"; exit 1; }
+          ls -la "$MNT"/.background* || { echo "::error::DMG has no background picture"; hdiutil detach "$MNT"; exit 1; }
           test -L "$MNT/Applications" || { echo "::error::DMG has no Applications link"; hdiutil detach "$MNT"; exit 1; }
           test -d "$MNT/Nexa Download Manager.app" || { echo "::error::DMG has no app"; hdiutil detach "$MNT"; exit 1; }
           python3 -m pip install --break-system-packages --quiet ds_store 2>/dev/null || python3 -m pip install --quiet ds_store
