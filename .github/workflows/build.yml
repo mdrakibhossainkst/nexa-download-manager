@@ -202,11 +202,66 @@ jobs:
           PY
           )
           echo "config override: $CFG"
+          # Mac: build only the .app here; the DMG is made in the next step
+          # with dmgbuild (Tauri's Finder/AppleScript DMG styling does not
+          # run on the headless runner, so its DMG had no .DS_Store and the
+          # background never showed - the v3.0.0 bug).
+          BUNDLES=""
+          if [ "${{ runner.os }}" = "macOS" ]; then BUNDLES="--bundles app"; fi
           if [ "$CFG" = '{"bundle": {}}' ]; then
-            npx tauri build --target ${{ matrix.target }}
+            npx tauri build --target ${{ matrix.target }} $BUNDLES
           else
-            npx tauri build --target ${{ matrix.target }} --config "$CFG"
+            npx tauri build --target ${{ matrix.target }} $BUNDLES --config "$CFG"
           fi
+
+      - name: Mac DMG with background + icon layout (dmgbuild writes .DS_Store directly)
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          B=app/src-tauri/target/${{ matrix.target }}/release/bundle
+          APP="$(ls -d $B/macos/*.app | head -1)"
+          echo "App: $APP"
+          python3 -m pip install --break-system-packages --quiet "dmgbuild==1.6.7" || python3 -m pip install --quiet "dmgbuild==1.6.7"
+          tiffutil -cathidpicheck app/src-tauri/dmg-background.png "app/src-tauri/dmg-background@2x.png" -out "$RUNNER_TEMP/dmg-background.tiff"
+          mkdir -p "$B/dmg"
+          python3 -m dmgbuild -s app/tools/dmg_settings.py -D app="$APP" -D bg="$RUNNER_TEMP/dmg-background.tiff" "Nexa Download Manager" "$B/dmg/Nexa Download Manager.dmg"
+          ls -la "$B/dmg"
+
+      - name: Verify the DMG (mount it, check background + .DS_Store layout)
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          DMG="app/src-tauri/target/${{ matrix.target }}/release/bundle/dmg/Nexa Download Manager.dmg"
+          MNT=$(hdiutil attach -nobrowse -readonly -noautoopen "$DMG" | grep -o '/Volumes/.*' | head -1)
+          echo "Mounted at: $MNT"
+          ls -la "$MNT"
+          test -f "$MNT/.DS_Store" || { echo "::error::DMG has no .DS_Store - background would not show"; hdiutil detach "$MNT"; exit 1; }
+          ls -la "$MNT/.background" || { echo "::error::DMG has no .background folder"; hdiutil detach "$MNT"; exit 1; }
+          ls "$MNT/.background" | grep -Eqi 'tif|png' || { echo "::error::DMG has no background picture"; hdiutil detach "$MNT"; exit 1; }
+          test -L "$MNT/Applications" || { echo "::error::DMG has no Applications link"; hdiutil detach "$MNT"; exit 1; }
+          test -d "$MNT/Nexa Download Manager.app" || { echo "::error::DMG has no app"; hdiutil detach "$MNT"; exit 1; }
+          python3 -m pip install --break-system-packages --quiet ds_store 2>/dev/null || python3 -m pip install --quiet ds_store
+          python3 - "$MNT/.DS_Store" <<'PYEOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import sys
+          from ds_store import DSStore
+          with DSStore.open(sys.argv[1], "r") as d:
+              recs = [(e.filename, e.code.decode() if isinstance(e.code, bytes) else e.code) for e in d]
+          print("DMG .DS_Store records:", recs)
+          codes = {c for _, c in recs}
+          for need in ("icvp", "Iloc"):
+              assert need in codes, f"missing {need}"
+          names = {f for f, c in recs if c == "Iloc"}
+          assert "Nexa Download Manager.app" in names and "Applications" in names, f"icon positions missing: {names}"
+          print("DMG layout OK: background view (icvp) + icon positions (Iloc)")
+          PYEOF
+          hdiutil detach "$MNT"
+
+      - name: Verify the Windows setup logo (exe icon + installer images)
+        if: runner.os == 'Windows'
+        run: |
+          set -euo pipefail
+          B=app/src-tauri/target/${{ matrix.target }}/release/bundle
+          python3 app/scripts/check_windows_installer.py "$(ls $B/nsis/*.exe | head -1)"
 
       - name: Collect installers with clear names
         run: |
@@ -329,6 +384,12 @@ jobs:
           else
             echo "no src-tauri/icon-source.png; keeping committed icons"
           fi
+
+      - name: Android launcher icons with Nexa TG Drive sizing
+        working-directory: app
+        run: |
+          python3 -m pip install --quiet pillow || python3 -m pip install --break-system-packages --quiet pillow
+          python3 scripts/fix_platform_icons.py
 
       - name: Apply Android overrides (when the source provides them)
         working-directory: app
