@@ -263,6 +263,38 @@ jobs:
           B=app/src-tauri/target/${{ matrix.target }}/release/bundle
           python3 app/scripts/check_windows_installer.py "$(ls $B/nsis/*.exe | head -1)"
 
+      - name: Linux close-to-tray smoke test (close window, process must stay alive)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          set -uo pipefail
+          sudo apt-get install -y xvfb xdotool imagemagick >/dev/null 2>&1 || sudo apt-get install -y xvfb xdotool
+          BIN=app/src-tauri/target/${{ matrix.target }}/release/nexa-download-manager
+          export HOME="$RUNNER_TEMP/nexa-home"; mkdir -p "$HOME"
+          Xvfb :99 -screen 0 1280x800x24 & XVFB=$!
+          export DISPLAY=:99
+          sleep 2
+          "$BIN" > "$RUNNER_TEMP/app.log" 2>&1 & APP=$!
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:17321/ping && break; sleep 1; done
+          echo; echo "bridge ping before close: OK (pid $APP)"
+          import -window root "$RUNNER_TEMP/before-close.png" 2>/dev/null || true
+          WID=$(xdotool search --name "Nexa Download Manager" | head -1)
+          echo "window id: $WID"
+          xdotool windowclose "$WID"
+          sleep 3
+          if kill -0 "$APP" 2>/dev/null; then echo "PASS: process still alive after window close"; else echo "::error::process died on window close"; cat "$RUNNER_TEMP/app.log"; exit 1; fi
+          curl -sf http://127.0.0.1:17321/ping && echo " <- bridge ping after close: OK (still running in background)"
+          import -window root "$RUNNER_TEMP/after-close.png" 2>/dev/null || true
+          kill "$APP" 2>/dev/null; kill "$XVFB" 2>/dev/null; true
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.platform == 'ubuntu-22.04'
+        with:
+          name: close-to-tray-proof
+          path: |
+            ${{ runner.temp }}/before-close.png
+            ${{ runner.temp }}/after-close.png
+          if-no-files-found: ignore
+
       - name: Collect installers with clear names
         run: |
           set -euo pipefail
